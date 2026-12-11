@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isStoreManager() {
+      return request.auth != null
+        && request.auth.token.email == "sachinnbchoudhary@gmail.com"
+        && request.auth.token.email_verified == true;
+    }
+    match /products/{productId} {
+      allow read: if resource.data.active == true || isStoreManager();
+      allow create, update, delete: if isStoreManager();
+    }
+  }
+}
