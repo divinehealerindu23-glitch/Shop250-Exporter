@@ -65,3 +65,55 @@
   .hero-intro{font-size:11px;line-height:1.55}
   .hero-note{display:none}
 }
+
+
+/* Place the brand message beside the About Us introduction */
+.intro.section{
+  max-width:none;
+  width:100%;
+  margin:0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(36px,7vw,100px);
+  text-align:left;
+  padding-top:82px;
+  padding-bottom:82px;
+}
+.intro-promo,.intro-about{min-width:0}
+.intro-promo{
+  padding:8px 0 8px clamp(0px,2vw,28px);
+  border-right:1px solid var(--line);
+  padding-right:clamp(28px,5vw,70px);
+}
+.intro-promo .eyebrow{margin:0 0 18px}
+.intro-promo h2,.intro-about h2{
+  font-size:clamp(34px,3.6vw,48px);
+  margin:0 0 18px;
+}
+.intro-promo .hero-intro,.intro-about p{
+  max-width:500px;
+  margin:0;
+  color:var(--muted);
+  line-height:1.9;
+  font-size:12px;
+}
+.intro-promo .btn{margin-top:22px}
+.intro-promo .hero-note{margin-top:22px}
+.intro-about .section-kicker{margin-bottom:18px}
+@media(max-width:760px){
+  .intro.section{
+    grid-template-columns:1fr;
+    gap:42px;
+    padding-top:58px;
+    padding-bottom:58px;
+    text-align:left;
+  }
+  .intro-promo{
+    border-right:0;
+    border-bottom:1px solid var(--line);
+    padding:0 0 36px;
+  }
+  .intro-promo h2,.intro-about h2{font-size:clamp(34px,9vw,42px)}
+  .intro-promo .hero-note{margin-top:16px}
+}
