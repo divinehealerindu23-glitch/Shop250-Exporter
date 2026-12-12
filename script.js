@@ -18,6 +18,9 @@ $("#cart-open").onclick=()=>openDrawer("cart");$("#wishlist-open").onclick=()=>o
 
 // Reveal the Admin shortcut only for the specifically authorised signed-in account.
 const adminAccess=document.querySelector("#admin-access");
+const loginAccess=document.querySelector("#login-access");
 onAuthStateChanged(auth,user=>{
-  if(adminAccess) adminAccess.hidden=!(user && user.email===ADMIN_EMAIL);
+  const isAdmin=!!(user && user.email===ADMIN_EMAIL);
+  if(adminAccess) adminAccess.hidden=!isAdmin;
+  if(loginAccess) loginAccess.hidden=isAdmin;
 });
