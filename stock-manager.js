@@ -20,7 +20,7 @@ function render(){$("#inventory").innerHTML=allProducts.length?allProducts.map(p
 document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>edit(b.dataset.edit));document.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>toggle(b.dataset.toggle));document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>remove(b.dataset.delete))}
 function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function edit(id){const p=allProducts.find(x=>x.id===id);if(!p)return;editingId=id;$("#name").value=p.name||"";$("#category").value=p.category||"Crystals";$("#price").value=p.price||"";$("#stock").value=p.stock||0;$("#description").value=p.description||"";$("#active").checked=p.active!==false;$("#form-title").textContent="Edit product";window.scrollTo({top:0,behavior:"smooth"})}
-$("#reset").onclick=()=>{editingId=null;$("#product-form").reset();$("#form-title").textContent="Add a product"};
+$("#clear-form").onclick=()=>{editingId=null;$("#product-form").reset();$("#form-title").textContent="Add a product"};
 $("#product-form").onsubmit=async e=>{
   e.preventDefault();
   const user=auth.currentUser;
