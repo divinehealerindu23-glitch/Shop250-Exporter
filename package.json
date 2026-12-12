@@ -1,0 +1,8 @@
+{
+  "name": "shop250-exporter",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@vercel/blob": "^2.0.0"
+  }
+}
