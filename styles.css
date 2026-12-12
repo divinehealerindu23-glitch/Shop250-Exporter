@@ -131,8 +131,8 @@
   height:100%;
   object-fit:contain;
 }
-.hero-art.hero-slideshow .hero-photo--first{animation:hero-first 20s steps(1,end) infinite}
-.hero-art.hero-slideshow .hero-photo--second{animation:hero-second 20s steps(1,end) infinite}
+.hero-art.hero-slideshow .hero-photo--first{animation:hero-first 10s steps(1,end) infinite}
+.hero-art.hero-slideshow .hero-photo--second{animation:hero-second 10s steps(1,end) infinite}
 @keyframes hero-first{
   0%,49.999%{opacity:1}
   50%,99.999%{opacity:0}
