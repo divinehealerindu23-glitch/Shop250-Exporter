@@ -1,14 +1,15 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, reload, getIdToken, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js";
+import { upload } from "https://esm.sh/@vercel/blob@2.0.0/client";
 import { firebaseConfig, ADMIN_EMAIL } from "./firebase-config.js";
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
+
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=s=>document.querySelector(s);let editingId=null,allProducts=[];
 const status=(m,bad=false)=>{const el=$("#manager-panel").hidden?$("#login-status"):$("#manager-status");if(el){el.textContent=m;el.classList.toggle("error",bad)}};
 const allowed=u=>u&&u.email===ADMIN_EMAIL;
 function showPanel(user){$("#login-panel").hidden=!!user;$("#manager-panel").hidden=!user;if(user){$("#signed-email").textContent=user.email;loadProducts()}}
-onAuthStateChanged(auth,user=>{if(user&&!allowed(user)){status("Signed in as "+(user.email||"unknown account")+". This is not the authorised account. Sign out and use "+ADMIN_EMAIL+".",true);signOut(auth);showPanel(null);return}showPanel(user||null);if(user&&!user.emailVerified)status("This account is signed in but Firebase still reports its email as NOT verified. After clicking the verification link in your inbox, press Refresh verification status below.");else if(user)status("Authorised and email verified. You can save products.");}); 
+onAuthStateChanged(auth,user=>{if(user&&!allowed(user)){status("Signed in as "+(user.email||"unknown account")+". This is not the authorised account. Sign out and use "+ADMIN_EMAIL+".",true);signOut(auth);showPanel(null);return}showPanel(user||null);if(user&&!user.emailVerified)status("This account is signed in but Firebase still reports its email as NOT verified. After clicking the verification link in your inbox, press Refresh verification status below.");else if(user)status("Authorised and email verified. You can save products.");});
 $("#refresh-verification").onclick=async()=>{const user=auth.currentUser;if(!user){status("Please sign in first.",true);return}try{await reload(user);await getIdToken(user,true);if(user.email!==ADMIN_EMAIL){status("Signed in as "+user.email+". This is not the authorised account "+ADMIN_EMAIL+".",true);return}if(user.emailVerified){status("Email verified successfully. You can now save products.");await loadProducts()}else{status("Firebase still shows this email as not verified. Open the latest verification email, click its link, then press Refresh verification status again.",true)}}catch(e){status("Could not refresh verification status: "+e.message,true)}};
 $("#email-login").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("#email").value.trim(),$("#password").value)}catch(e){status(e.message,true)}};
 $("#email-register").onclick=async()=>{try{const c=await createUserWithEmailAndPassword(auth,$("#email").value.trim(),$("#password").value);await sendEmailVerification(c.user);status("Verification email sent. Verify the authorised email, then sign in again.")}catch(e){status(e.message,true)}};
@@ -20,8 +21,40 @@ document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>edit(b.dataset
 function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function edit(id){const p=allProducts.find(x=>x.id===id);if(!p)return;editingId=id;$("#name").value=p.name||"";$("#category").value=p.category||"Crystals";$("#price").value=p.price||"";$("#stock").value=p.stock||0;$("#description").value=p.description||"";$("#active").checked=p.active!==false;$("#form-title").textContent="Edit product";window.scrollTo({top:0,behavior:"smooth"})}
 $("#reset").onclick=()=>{editingId=null;$("#product-form").reset();$("#form-title").textContent="Add a product"};
-$("#product-form").onsubmit=async e=>{e.preventDefault();const user=auth.currentUser;if(!allowed(user)){status("Wrong account. Sign in with "+ADMIN_EMAIL+".",true);return}if(!user.emailVerified){status("This account is not yet verified in Firebase. Click the verification link in your inbox, then press Refresh verification status.",true);return}const btn=$("#save");btn.disabled=true;try{const files=[...$("#images").files];const imageUrls=[];for(const file of files){const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const path=`products/${user.uid}/${crypto.randomUUID()}-${safe}`;const r=ref(storage,path);await uploadBytes(r,file,{contentType:file.type});imageUrls.push(await getDownloadURL(r))}
-const existing=allProducts.find(p=>p.id===editingId);const data={name:$("#name").value.trim(),category:$("#category").value,price:Number($("#price").value),stock:Number($("#stock").value),description:$("#description").value.trim(),active:$("#active").checked,updatedAt:serverTimestamp(),...(imageUrls.length?{images:[...(existing?.images||[]),...imageUrls]}:{})};
-if(editingId)await updateDoc(doc(db,"products",editingId),data);else await addDoc(collection(db,"products"),{...data,images:imageUrls,createdAt:serverTimestamp()});$("#product-form").reset();editingId=null;$("#form-title").textContent="Add a product";status("Product saved successfully.");await loadProducts()}catch(err){status("Save failed: "+err.message,true)}finally{btn.disabled=false}};
+$("#product-form").onsubmit=async e=>{
+  e.preventDefault();
+  const user=auth.currentUser;
+  if(!allowed(user)){status("Wrong account. Sign in with "+ADMIN_EMAIL+".",true);return}
+  const btn=$("#save");btn.disabled=true;
+  try{
+    await reload(user);
+    if(!user.emailVerified){status("This account is not yet verified in Firebase. Click the verification link in your inbox, then press Refresh verification status.",true);return}
+    const files=[...$("#images").files];
+    for(const file of files){
+      if(!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type))throw new Error("Please choose JPG, PNG, WEBP or GIF images only.");
+      if(file.size>8*1024*1024)throw new Error("Each image must be smaller than 8 MB: "+file.name);
+    }
+    const idToken=await getIdToken(user,true);
+    const imageUrls=[];
+    for(let i=0;i<files.length;i++){
+      const file=files[i],safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+      status("Uploading photo "+(i+1)+" of "+files.length+": "+file.name);
+      const blob=await upload(`products/${user.uid}/${safe}`,file,{
+        access:"public",
+        handleUploadUrl:"/api/stock-upload",
+        headers:{Authorization:"Bearer "+idToken},
+        contentType:file.type,
+        onUploadProgress:({percentage})=>status("Uploading "+file.name+": "+Math.round(percentage)+"%")
+      });
+      imageUrls.push(blob.url);
+    }
+    const existing=allProducts.find(p=>p.id===editingId);
+    const data={name:$("#name").value.trim(),category:$("#category").value,price:Number($("#price").value),stock:Number($("#stock").value),description:$("#description").value.trim(),active:$("#active").checked,updatedAt:serverTimestamp(),...(imageUrls.length?{images:[...(existing?.images||[]),...imageUrls]}:{})};
+    if(editingId)await updateDoc(doc(db,"products",editingId),data);
+    else await addDoc(collection(db,"products"),{...data,images:imageUrls,createdAt:serverTimestamp()});
+    $("#product-form").reset();editingId=null;$("#form-title").textContent="Add a product";status("Product saved successfully.");await loadProducts();
+  }catch(err){status("Save failed: "+(err.message||"Please try again."),true)}
+  finally{btn.disabled=false}
+};
 async function toggle(id){try{const p=allProducts.find(x=>x.id===id);await updateDoc(doc(db,"products",id),{active:p.active===false,updatedAt:serverTimestamp()});await loadProducts()}catch(e){status(e.message,true)}}
 async function remove(id){if(!confirm("Delete this product? This cannot be undone."))return;try{await deleteDoc(doc(db,"products",id));await loadProducts();status("Product deleted.")}catch(e){status(e.message,true)}}
