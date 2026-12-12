@@ -153,3 +153,5 @@
 .admin-access{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border:1px solid var(--gold);color:var(--ink);font-size:10px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;margin-right:18px}
 .admin-access[hidden]{display:none!important}
 @media(max-width:760px){.admin-access{padding:7px 9px;margin-right:9px;font-size:9px}.site-header{gap:5px}}
+
+.admin-access{border-radius:2px}.admin-access:hover{background:var(--cream)}
