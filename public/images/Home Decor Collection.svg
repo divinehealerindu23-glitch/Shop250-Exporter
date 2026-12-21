@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-labelledby="title desc">
+<title id="title">Elegant home decor collection</title><desc id="desc">A warm cream and gold interior still life with a sculptural vase, branches, a decorative bowl and a framed botanical motif.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8f0e2"/><stop offset=".55" stop-color="#e8d9c2"/><stop offset="1" stop-color="#c8a77b"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7e4ae"/><stop offset=".5" stop-color="#b78b43"/><stop offset="1" stop-color="#78552b"/></linearGradient>
+ <linearGradient id="ceramic" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf5"/><stop offset=".65" stop-color="#d9cbb6"/><stop offset="1" stop-color="#b8a58a"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+ <pattern id="grain" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="1" fill="#9d7b4d" opacity=".12"/><circle cx="19" cy="18" r=".8" fill="#fff" opacity=".5"/></pattern>
+</defs>
+<rect width="900" height="1200" fill="url(#bg)"/><rect width="900" height="1200" fill="url(#grain)"/>
+<rect x="560" y="100" width="260" height="350" rx="5" fill="#f4e9d8" stroke="url(#gold)" stroke-width="10"/><rect x="580" y="120" width="220" height="310" fill="#e6d6bd"/>
+<g fill="none" stroke="url(#gold)" stroke-width="4" opacity=".8"><path d="M690 165c-90 80-90 160 0 240 90-80 90-160 0-240Z"/><path d="M690 175v220M600 285h180M625 220l130 130M755 220 625 350"/></g>
+<ellipse cx="430" cy="1050" rx="370" ry="50" fill="#765a3c" opacity=".25" filter="url(#shadow)"/>
+<path d="M260 620c0-70 55-105 115-105s115 35 115 105l-18 290c-4 72-190 72-194 0Z" fill="url(#ceramic)" stroke="#bba98d" stroke-width="4"/>
+<ellipse cx="375" cy="620" rx="115" ry="25" fill="#e7ddce" stroke="#bba98d" stroke-width="4"/>
+<path d="M375 615C345 470 270 350 210 235M380 615C390 430 440 285 525 175M370 610C320 420 320 300 345 190M390 610C480 455 555 380 610 330" fill="none" stroke="#806c4d" stroke-width="7" stroke-linecap="round"/>
+<g fill="#fffaf0" stroke="#d6c2a2" stroke-width="2">
+ <g transform="translate(210 235)"><circle r="22"/><circle cx="-18" cy="-8" r="17"/><circle cx="18" cy="-8" r="17"/><circle cy="17" r="17"/><circle r="7" fill="#c49a55"/></g>
+ <g transform="translate(525 175)"><circle r="22"/><circle cx="-18" cy="-8" r="17"/><circle cx="18" cy="-8" r="17"/><circle cy="17" r="17"/><circle r="7" fill="#c49a55"/></g>
+ <g transform="translate(345 190)"><circle r="22"/><circle cx="-18" cy="-8" r="17"/><circle cx="18" cy="-8" r="17"/><circle cy="17" r="17"/><circle r="7" fill="#c49a55"/></g>
+ <g transform="translate(610 330)"><circle r="20"/><circle cx="-16" cy="-7" r="15"/><circle cx="16" cy="-7" r="15"/><circle cy="15" r="15"/><circle r="6" fill="#c49a55"/></g>
+</g>
+<path d="M95 900h710v210H95Z" fill="#b99a70" opacity=".24"/><path d="M80 930h740v24H80Z" fill="url(#gold)"/>
+<path d="M570 845q95-95 190 0l-20 100H590Z" fill="url(#gold)" stroke="#8f6a37" stroke-width="5"/><ellipse cx="665" cy="845" rx="95" ry="22" fill="#f5e6c4" stroke="#9d743c" stroke-width="5"/>
+<path d="M610 850q55 60 110 0" fill="none" stroke="#fff0c9" stroke-width="5" opacity=".7"/>
+<g fill="none" stroke="#fff8e9" stroke-width="3" opacity=".7"><path d="M140 1040q40-70 80 0t80 0M150 1060q40-70 80 0t80 0"/></g>
+<text x="450" y="1150" text-anchor="middle" fill="#78552b" font-family="Georgia,serif" font-size="28" letter-spacing="8">HOME • DECOR</text>
+</svg>
