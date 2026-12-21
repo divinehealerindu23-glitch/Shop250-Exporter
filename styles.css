@@ -173,3 +173,15 @@
 .policy-home-button{margin-top:20px}
 .privacy-link{font-size:10px;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){.policy-main{width:86%;padding:52px 0 65px}.policy-main h2{font-size:21px}.policy-main p{font-size:12px}.policy-header{height:70px}}
+
+
+/* International payment and shipping policy */
+.policy-table-wrap{width:100%;overflow-x:auto;margin:22px 0 28px}
+.policy-table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.7;color:var(--muted);background:rgba(255,255,255,.35)}
+.policy-table th,.policy-table td{padding:14px 16px;text-align:left;vertical-align:top;border:1px solid var(--line)}
+.policy-table th{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink);background:var(--cream)}
+.policy-table td:first-child{font-weight:600;color:var(--ink);min-width:145px}
+.policy-main ul{padding-left:22px;color:var(--muted);font-size:13px;line-height:1.9}
+.policy-main li{padding-left:4px;margin:3px 0}
+footer .privacy-link{margin:0 9px}
+@media(max-width:760px){.policy-table{font-size:11px;min-width:520px}.policy-table th,.policy-table td{padding:11px 12px}}
